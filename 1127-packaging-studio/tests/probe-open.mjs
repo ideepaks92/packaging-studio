@@ -1,0 +1,21 @@
+// Profile opening the page: where do the first seconds go?
+import {chromium} from 'playwright';
+import {pathToFileURL} from 'node:url';
+import {HTML} from './helpers.mjs';
+const browser = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
+const page = await browser.newPage({viewport: {width: 1440, height: 900}});
+const cdp = await page.context().newCDPSession(page);
+await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', {interval: 500}); await cdp.send('Profiler.start');
+const t0 = Date.now();
+await page.goto(pathToFileURL(HTML).href);
+await page.waitForFunction(() => window.__dps?.viewport);
+const ready = Date.now() - t0;
+await page.waitForTimeout(3000);
+const {profile} = await cdp.send('Profiler.stop');
+const self = new Map(); const byId = new Map(profile.nodes.map(n => [n.id, n]));
+profile.samples.forEach((id, i) => { const n = byId.get(id); const k = n.callFrame.functionName + ' :' + n.callFrame.lineNumber; self.set(k, (self.get(k) ?? 0) + (profile.timeDeltas[i] ?? 0)); });
+console.log('ready in', ready, 'ms');
+console.log([...self].sort((a, b) => b[1] - a[1]).slice(0, 18).map(([k, v]) => `   ${(v / 1000).toFixed(0)} ms  ${k}`).join('\n'));
+const nav = await page.evaluate(() => JSON.stringify(performance.getEntriesByType('navigation')[0], ['domInteractive', 'domContentLoadedEventEnd', 'loadEventEnd']));
+console.log(nav);
+await browser.close();

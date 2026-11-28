@@ -1,0 +1,6 @@
+# Built single-file apps: no diffs, not counted as source.
+dist/*.html -diff linguist-generated
+releases/*.html -diff linguist-generated
+# CAD fixtures are large text files: no diffs.
+*.step -diff linguist-vendored
+*.stp -diff linguist-vendored

@@ -1,0 +1,32 @@
+{
+  "name": "design-packaging-studio",
+  "version": "1.9.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline browser tool for sizing outer bodies around components and checking fit.",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "check": "tsc -p .",
+    "test": "node tests/run-cad.mjs && node tests/run-cad.mjs tests/review.node.ts && node tests/run-cad.mjs tests/split.node.ts && node tests/run-cad.mjs tests/sdf.node.ts && node tests/run-cad.mjs tests/checks.node.ts && node tests/run-cad.mjs tests/pairs.node.ts && node tests/run-cad.mjs tests/assemblies.node.ts && node tests/run-cad.mjs tests/wrap.node.ts && node tests/run-cad.mjs tests/report.node.ts && node tests/run-cad.mjs tests/section.node.ts && for m in m0 m1 m2 m3 m4 m5 m6 m7 m8 m9 m10 m11 m12 m13 m14 m15 m16 m17 m18 m19; do node tests/$m.test.mjs || exit 1; done",
+    "test:cad": "node tests/run-cad.mjs && node tests/run-cad.mjs tests/review.node.ts && node tests/run-cad.mjs tests/split.node.ts && node tests/run-cad.mjs tests/sdf.node.ts && node tests/run-cad.mjs tests/checks.node.ts && node tests/run-cad.mjs tests/pairs.node.ts && node tests/run-cad.mjs tests/assemblies.node.ts && node tests/run-cad.mjs tests/wrap.node.ts && node tests/run-cad.mjs tests/report.node.ts && node tests/run-cad.mjs tests/section.node.ts",
+    "test:browser": "for m in m0 m1 m2 m3 m4 m5 m6 m7 m8 m9 m10 m11 m12 m13 m14 m15 m16 m17 m18 m19; do node tests/$m.test.mjs || exit 1; done",
+    "build:next": "DPS_CHANNEL=next node build/build.mjs"
+  },
+  "dependencies": {
+    "@preact/signals": "2.11.4",
+    "fflate": "0.8.2",
+    "occt-import-js": "0.0.23",
+    "preact": "10.29.8",
+    "replicad": "1.2.1",
+    "replicad-opencascadejs": "1.2.1",
+    "three": "0.170.0",
+    "three-mesh-bvh": "0.9.1"
+  },
+  "devDependencies": {
+    "@tabler/icons": "3.52.0",
+    "@types/three": "0.170.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.51.1",
+    "typescript": "5.9.3"
+  }
+}
