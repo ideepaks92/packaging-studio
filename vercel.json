@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/1127-packaging-studio/dist/Design_Packaging_Studio.html"
+    }
+  ]
+}
